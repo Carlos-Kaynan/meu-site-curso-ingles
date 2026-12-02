@@ -1,6 +1,10 @@
 // Os diálogos da página "Diálogos", do mais simples ao mais complexo.
 // Cada fala diz QUEM fala pelo número da pessoa na lista "pessoas" (0 = primeira).
 // "papel" é a tradução do nome quando ele é uma função (Waiter = garçom).
+// Os diálogos 1 a 20 estão neste arquivo; os 21 a 33 em dialogosIntermediarios.js
+// e os 34 a 40 em dialogosAvancados.js. A lista "dialogos" no fim junta todos.
+import { dialogosAvancados } from './dialogosAvancados'
+import { dialogosIntermediarios } from './dialogosIntermediarios'
 
 export const categorias = {
   'dia-a-dia': { nome: 'Dia a dia', icone: '☀️' },
@@ -12,15 +16,18 @@ export const categorias = {
   saude: { nome: 'Saúde', icone: '🩺' },
   amigos: { nome: 'Amigos', icone: '🎉' },
   viagem: { nome: 'Viagem', icone: '✈️' },
+  esporte: { nome: 'Esporte', icone: '⚽' },
+  justica: { nome: 'Justiça', icone: '⚖️' },
 }
 
 export const niveis = {
   iniciante: { nome: 'Iniciante', emoji: '🟢', descricao: 'Frases curtas e presente simples' },
   basico: { nome: 'Básico', emoji: '🟡', descricao: 'Passado, futuro e situações do dia a dia' },
   intermediario: { nome: 'Intermediário', emoji: '🔴', descricao: 'Conversas longas, present perfect e condicionais' },
+  avancado: { nome: 'Avançado', emoji: '🟣', descricao: 'Vocabulário de negócios, esporte e tribunal; condicionais mistas e voz passiva' },
 }
 
-export const dialogos = [
+const primeirosDialogos = [
   // ---------------- Iniciante ----------------
   {
     numero: 1,
@@ -447,3 +454,6 @@ export const dialogos = [
     ],
   },
 ]
+
+// Todos os diálogos, em ordem: 1 a 20 (acima), 21 a 33 (Intermediário) e 34 a 40 (Avançado).
+export const dialogos = [...primeirosDialogos, ...dialogosIntermediarios, ...dialogosAvancados]

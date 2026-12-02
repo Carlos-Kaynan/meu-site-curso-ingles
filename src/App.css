@@ -673,6 +673,8 @@ section[id] {
 .borda-basico { --cor-nivel: var(--dourado); }
 .nivel-intermediario,
 .borda-intermediario { --cor-nivel: var(--uk-vermelho); }
+.nivel-avancado,
+.borda-avancado { --cor-nivel: #7b3fc4; }
 
 .grupo-nivel {
   margin-top: 30px;
@@ -880,6 +882,9 @@ section[id] {
 .pessoa-1 { background: var(--uk-vermelho); }
 .pessoa-2 { background: #1f9d55; }
 .pessoa-3 { background: #8a4fd3; }
+/* 5ª e 6ª pessoa (ex.: o julgamento, com juíza, promotora, advogado, réu e júri) */
+.pessoa-4 { background: #d97706; }
+.pessoa-5 { background: #0f766e; }
 .fala-texto {
   display: flex;
   flex-direction: column;

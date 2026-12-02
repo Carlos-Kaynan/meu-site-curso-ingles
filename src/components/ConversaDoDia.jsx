@@ -99,7 +99,7 @@ function ConversaDoDia() {
               {trecho.map((fala, i) => (
                 <li key={i} className={falaAtiva === i ? 'ativa' : ''}>
                   <span className={`avatar pessoa-${fala.quem}`} aria-hidden="true">
-                    {dialogo.pessoas[fala.quem].nome.replace(/^(Mr|Mrs)\. /, '')[0]}
+                    {dialogo.pessoas[fala.quem].nome.replace(/^(Mr|Mrs|Ms|Dr)\. /, '')[0]}
                   </span>
                   <span>
                     <span className="conversa-en" lang="en">

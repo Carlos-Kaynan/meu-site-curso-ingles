@@ -24,7 +24,7 @@ if (temVoz) {
 }
 
 // Se não houver uma voz para cada pessoa, mudamos o tom (pitch) para diferenciar.
-const TONS = [1, 0.75, 1.3, 0.9]
+const TONS = [1, 0.75, 1.3, 0.9, 1.15, 0.85]
 
 function criarFala(texto, pessoa, devagar) {
   const fala = new SpeechSynthesisUtterance(texto)

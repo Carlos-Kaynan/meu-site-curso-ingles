@@ -106,7 +106,7 @@ function Dialogo({ dialogo, anterior, proximo }) {
             <li key={i} id={`fala-${i}`} className={`fala ${falaAtiva === i ? 'ativa' : ''}`}>
               <div className="fala-en">
                 <span className={`avatar pessoa-${fala.quem}`} aria-hidden="true">
-                  {pessoa.nome.replace(/^(Mr|Mrs)\. /, '')[0]}
+                  {pessoa.nome.replace(/^(Mr|Mrs|Ms|Dr)\. /, '')[0]}
                 </span>
                 <div className="fala-texto">
                   <span className="fala-quem">
