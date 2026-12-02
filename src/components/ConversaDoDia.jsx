@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { categorias, dialogos, niveis } from '../data/dialogos'
 import { audioDisponivel, falarDialogo } from '../utils/falar'
 import { diaDoAno } from '../utils/diaDoAno'
+import { useDialogosLidos } from '../conta/dialogosLidos'
 
 const FALAS_NO_TRECHO = 4
 
@@ -15,6 +16,7 @@ function ConversaDoDia() {
   const [tocando, setTocando] = useState(false)
   const [falaAtiva, setFalaAtiva] = useState(null)
   const pararAudio = useRef(null)
+  const leitura = useDialogosLidos()
 
   const dialogo = dialogos[indice]
   // .slice(0, 4) pega só as 4 primeiras falas: é um "trecho" do diálogo
@@ -88,6 +90,9 @@ function ConversaDoDia() {
               <span className="conversa-categoria">
                 {categoria.icone} {categoria.nome}
               </span>
+              {leitura.logado && !leitura.carregando && leitura.estaLido(dialogo.numero) && (
+                <span className="selo-lido selo-lido-linha">✓ Lido</span>
+              )}
             </p>
 
             <ol className="conversa-falas">

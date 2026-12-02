@@ -4,7 +4,7 @@ import { firebaseConfig } from './firebaseConfig'
 
 // O emulador é um "Firebase de mentirinha" que roda no computador, só para testes.
 // Ele só é usado quando o site é rodado com VITE_EMULADOR=sim (nunca no site publicado).
-const usarEmulador = import.meta.env.VITE_EMULADOR === 'sim'
+export const usarEmulador = import.meta.env.VITE_EMULADOR === 'sim'
 
 // As páginas das trilhas (public/conta/nuvem.js) leem esta marca para usar o emulador também.
 try {

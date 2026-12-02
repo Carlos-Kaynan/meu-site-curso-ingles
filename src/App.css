@@ -1279,3 +1279,70 @@ section[id] {
     max-width: 9ch;
   }
 }
+
+/* ---------- Diálogos lidos (só para quem fez login) ---------- */
+.dialogo-cartao {
+  position: relative; /* para o selo "✓ Lido" ficar no canto do cartão */
+}
+.selo-lido {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: #1f9d55;
+  color: #fff;
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+.selo-lido.selo-lido-linha {
+  position: static; /* no "Conversa do dia" ele fica junto das outras etiquetas */
+  align-self: center;
+}
+.dialogos-progresso {
+  margin: 14px 0 0;
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--ink);
+}
+.dialogos-progresso a,
+.marcar-lido-convite a {
+  color: var(--uk-vermelho);
+  font-weight: 700;
+}
+.marcar-lido {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 16px;
+  margin-top: 24px;
+  padding: 16px 20px;
+  border: 2px dashed var(--border);
+  border-radius: 16px;
+  background: var(--surface);
+}
+.marcar-lido.lido {
+  border-style: solid;
+  border-color: #1f9d55;
+  background: color-mix(in srgb, #1f9d55 10%, var(--surface));
+}
+.marcar-lido .botao-contorno {
+  color: var(--titulo);
+}
+.marcar-lido-texto {
+  margin: 0;
+  font-weight: 600;
+}
+.marcar-lido-erro {
+  flex-basis: 100%;
+  margin: 0;
+  color: var(--uk-vermelho);
+  font-weight: 600;
+}
+.marcar-lido-convite {
+  display: block;
+  color: var(--ink-muted);
+}

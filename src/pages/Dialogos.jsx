@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import Dialogo from '../components/Dialogo'
+import { useDialogosLidos } from '../conta/dialogosLidos'
 import { categorias, dialogos, niveis } from '../data/dialogos'
 
 // Categorias na ordem em que aparecem pela primeira vez nos diálogos
@@ -7,6 +8,9 @@ const categoriasUsadas = [...new Set(dialogos.map((d) => d.categoria))]
 
 function ListaDeDialogos() {
   const [filtro, setFiltro] = useState('todas')
+  const leitura = useDialogosLidos()
+  // Só mostra "lido" para quem fez login (e depois que a lista da conta carregou)
+  const mostrarLidos = leitura.logado && !leitura.carregando
 
   const visiveis = dialogos.filter((d) => filtro === 'todas' || d.categoria === filtro)
 
@@ -19,6 +23,17 @@ function ListaDeDialogos() {
         Comece pelo 1 e vá subindo: cada diálogo é um pouquinho mais difícil que o anterior. Ouça o
         diálogo todo e depois repita cada fala em voz alta.
       </p>
+
+      {mostrarLidos && (
+        <p className="dialogos-progresso">
+          📖 Você já leu <strong>{leitura.quantos}</strong> de <strong>{dialogos.length}</strong> diálogos.
+        </p>
+      )}
+      {leitura.ativo && !leitura.logado && !leitura.carregando && (
+        <p className="dialogos-progresso">
+          🔒 <a href="#/entrar">Entre na sua conta</a> para marcar os diálogos que você já leu.
+        </p>
+      )}
 
       <div className="filtros" role="group" aria-label="Filtrar por tema">
         <button
@@ -56,6 +71,7 @@ function ListaDeDialogos() {
               {doNivel.map((d) => (
                 <li key={d.numero}>
                   <a className={`dialogo-cartao borda-${d.nivel}`} href={`#/dialogos/${d.numero}`}>
+                    {mostrarLidos && leitura.estaLido(d.numero) && <span className="selo-lido">✓ Lido</span>}
                     <span className="dialogo-numero pequeno">{d.numero}</span>
                     <span className="cartao-textos">
                       <span className="cartao-titulo">{d.titulo}</span>

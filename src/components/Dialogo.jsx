@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { categorias, niveis } from '../data/dialogos'
 import { audioDisponivel, falarDialogo, falarFala } from '../utils/falar'
+import MarcarLido from './MarcarLido'
 
 function Dialogo({ dialogo, anterior, proximo }) {
   const [tocando, setTocando] = useState(false)
@@ -129,6 +130,8 @@ function Dialogo({ dialogo, anterior, proximo }) {
           )
         })}
       </ol>
+
+      <MarcarLido numero={dialogo.numero} />
 
       <nav className="dialogo-navegacao" aria-label="Outros diálogos">
         {anterior ? (
